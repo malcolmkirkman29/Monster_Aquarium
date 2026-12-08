@@ -1,9 +1,4 @@
-import java.awt.*;
-
-/**
- * Created by chales on 11/6/2017.
- */
-public class Astronaut {
+public class Bubble {
 
     //VARIABLE DECLARATION SECTION
     //Here's where you state which variables you are going to use.
@@ -25,22 +20,37 @@ public class Astronaut {
 
     //This is a SECOND constructor that takes 3 parameters.  This allows us to specify the hero's name and position when we build it.
     // if you put in a String, an int and an int the program will use this constructor instead of the one above.
-    public Astronaut(int pXpos, int pYpos) {
+    public Bubble(int pXpos, int pYpos) {
         xpos = pXpos;
         ypos = pYpos;
         dx =1;
-        dy =0;
-        width = 60;
-        height = 60;
+        dy =1;
+        width = 32;
+        height = 32;
         isAlive = true;
- 
+
     } // constructor
 
     //The move method.  Everytime this is run (or "called") the hero's x position and y position change by dx and dy
-    public void move() {
-        xpos = xpos + dx;
-        ypos = ypos + dy;
- 
+    public void move(int pdx, int pdy) {
+        wrap();
+        xpos = xpos + (pdx * dx);
+        ypos = ypos + (pdy * dy);
+    }
+
+    public void wrap() {
+        if(xpos>1000){ //Right wall
+            xpos = 0;
+        }
+        if(xpos<0){ //Left wall
+            xpos = 1000;
+        }
+        if(ypos>700){ //Bottom wall
+            ypos = 0;
+        }
+        if(ypos<0){ //Top wall
+            ypos = 700;
+        }
     }
 }
 

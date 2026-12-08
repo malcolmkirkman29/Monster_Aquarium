@@ -38,11 +38,19 @@ public class BasicGameApp implements Runnable {
    public JPanel panel;
    
 	public BufferStrategy bufferStrategy;
-	public Image astroPic;
+	public Image manateePic;
+	public Image sunfishPic;
+	public Image bubblePic;
+	public Image kelpPic;
+
+	public Image seaBackgroundPic;
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
-	private Astronaut astro;
+	public Manatee manatee;
+	public Sunfish sunfish;
+	public Bubble bubble;
+	public Kelp kelp;
 
 
    // Main method definition
@@ -63,8 +71,20 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
-		astroPic = Toolkit.getDefaultToolkit().getImage("astronaut.png"); //load the picture
-		astro = new Astronaut(10,100);
+		manateePic = Toolkit.getDefaultToolkit().getImage("manatee.png"); //load the picture
+		manatee = new Manatee(10,100);
+
+		sunfishPic = Toolkit.getDefaultToolkit().getImage("bluegillSunfish.png");
+		sunfish = new Sunfish(10,100);
+
+		bubblePic = Toolkit.getDefaultToolkit().getImage("bubble.png");
+		bubble = new Bubble(10,700);
+
+		kelpPic = Toolkit.getDefaultToolkit().getImage("kelp.png");
+		kelp = new Kelp(500,700);
+
+		seaBackgroundPic = Toolkit.getDefaultToolkit().getImage("seaBackground.png");
+
 
 
 	}// BasicGameApp()
@@ -92,8 +112,10 @@ public class BasicGameApp implements Runnable {
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		astro.move();
-
+		manatee.move(10,5);
+		sunfish.move(5,10);
+		bubble.move(1,-10);
+		kelp.move(2,-5);
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds
@@ -143,7 +165,12 @@ public class BasicGameApp implements Runnable {
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
       //draw the image of the astronaut
-		g.drawImage(astroPic, astro.xpos, astro.ypos, astro.width, astro.height, null);
+		g.drawImage(seaBackgroundPic, 0, 0, WIDTH, HEIGHT, null);
+		g.drawImage(manateePic, manatee.xpos, manatee.ypos, manatee.width, manatee.height, null);
+		g.drawImage(sunfishPic, sunfish.xpos, sunfish.ypos, sunfish.width, sunfish.height, null);
+		g.drawImage(bubblePic, bubble.xpos, bubble.ypos, bubble.width, bubble.height, null);
+		g.drawImage(kelpPic, kelp.xpos, kelp.ypos, kelp.width, kelp.height, null);
+
 
 		g.dispose();
 
