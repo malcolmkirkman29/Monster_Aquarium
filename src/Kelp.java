@@ -1,3 +1,5 @@
+import java.awt.*;
+
 public class Kelp {
 
     //VARIABLE DECLARATION SECTION

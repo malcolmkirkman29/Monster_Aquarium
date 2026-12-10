@@ -1,3 +1,6 @@
+import java.awt.*;
+
+
 public class Sunfish {
 
     //VARIABLE DECLARATION SECTION
@@ -10,6 +13,8 @@ public class Sunfish {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
+
+    public Rectangle hitbox;
 
 
     // METHOD DEFINITION SECTION
@@ -36,6 +41,8 @@ public class Sunfish {
         bounce();
         xpos = xpos + (dx*pdx);
         ypos = ypos + (dy*pdy);
+
+        hitbox = new Rectangle(xpos, ypos, width, height);
 
     }
 

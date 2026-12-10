@@ -102,12 +102,31 @@ public class BasicGameApp implements Runnable {
       //for the moment we will loop things forever.
 		while (true) {
 
-         moveThings();  //move all the game objects
-         render();  // paint the graphics
-         pause(20); // sleep for 10 ms
+         	moveThings();  //move all the game objects
+         	render();  // paint the graphics
+         	pause(20); // sleep for 10 ms
+			crashing();
 		}
 	}
 
+	private void crashing(){
+		if(!manatee.hitbox.intersects(sunfish.hitbox)){
+			manatee.isCrashing = false;
+		}
+
+		if(manatee.hitbox.intersects(sunfish.hitbox) && manatee.isCrashing == false){
+			System.out.println("Crash");
+
+			manatee.dx = -manatee.dx;
+			manatee.dy = -manatee.dy;
+			sunfish.dx = -sunfish.dx;
+			sunfish.dy = -sunfish.dy;
+
+			manatee.isCrashing = true;
+
+		}
+
+	}
 
 	public void moveThings()
 	{

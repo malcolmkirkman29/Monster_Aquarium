@@ -1,3 +1,6 @@
+import java.awt.*;
+
+
 public class Bubble {
 
     //VARIABLE DECLARATION SECTION
