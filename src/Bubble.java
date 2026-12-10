@@ -15,6 +15,7 @@ public class Bubble {
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
 
 
+    public Rectangle hitbox;
     // METHOD DEFINITION SECTION
 
     // Constructor Definition
@@ -39,6 +40,9 @@ public class Bubble {
         wrap();
         xpos = xpos + (pdx * dx);
         ypos = ypos + (pdy * dy);
+
+        hitbox = new Rectangle(xpos, ypos, width, height);
+
     }
 
     public void wrap() {

@@ -15,7 +15,10 @@ public class Manatee {
     public int width;
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
-    public boolean isCrashing;
+
+    public boolean isCrashingSunfish;
+    public boolean isCrashingSunfish2;
+    public boolean isCrashingSunfish3;
 
     public Rectangle hitbox;
 
@@ -45,8 +48,6 @@ public class Manatee {
         bounce();
         xpos = xpos + (pdx * dx);
         ypos = ypos + (pdy * dy);
-
-
 
         hitbox = new Rectangle(xpos, ypos, width, height);
  

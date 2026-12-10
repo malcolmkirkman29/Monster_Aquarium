@@ -47,10 +47,26 @@ public class BasicGameApp implements Runnable {
 
    //Declare the objects used in the program
    //These are things that are made up of more than one variable type
+	//Declare manatees
 	public Manatee manatee;
+	public Manatee manatee2;
+
+	//Declare sunfish
 	public Sunfish sunfish;
+	public Sunfish sunfish2;
+	public Sunfish sunfish3;
+
+	//Declare bubbles
 	public Bubble bubble;
+	public Bubble bubble2;
+	public Bubble bubble3;
+	public Bubble bubble4;
+	public Bubble bubble5;
+
+	//Declare kelp
 	public Kelp kelp;
+	public Kelp kelp2;
+	public Kelp kelp3;
 
 
    // Main method definition
@@ -71,17 +87,30 @@ public class BasicGameApp implements Runnable {
        
       //variable and objects
       //create (construct) the objects needed for the game and load up 
+		//Manatee objects
 		manateePic = Toolkit.getDefaultToolkit().getImage("manatee.png"); //load the picture
 		manatee = new Manatee(10,100);
+		manatee2 = new Manatee(500,350);
 
+		//Sunfish
 		sunfishPic = Toolkit.getDefaultToolkit().getImage("bluegillSunfish.png");
 		sunfish = new Sunfish(10,100);
+		sunfish2 = new Sunfish(10,100);
+		sunfish3 = new Sunfish(10,100);
 
+		//Bubbles
 		bubblePic = Toolkit.getDefaultToolkit().getImage("bubble.png");
 		bubble = new Bubble(10,700);
+		bubble2 = new Bubble(10,700);
+		bubble3 = new Bubble(10,700);
+		bubble4 = new Bubble(10,700);
+		bubble5 = new Bubble(10,700);
 
+		//Kelp
 		kelpPic = Toolkit.getDefaultToolkit().getImage("kelp.png");
 		kelp = new Kelp(500,700);
+		kelp2 = new Kelp(500,700);
+		kelp3 = new Kelp(500,700);
 
 		seaBackgroundPic = Toolkit.getDefaultToolkit().getImage("seaBackground.png");
 
@@ -110,10 +139,10 @@ public class BasicGameApp implements Runnable {
 	}
 
 	private void crashing(){
+		//Collision for manatee and sunfish
 		if(!manatee.hitbox.intersects(sunfish.hitbox)){
 			manatee.isCrashing = false;
 		}
-
 		if(manatee.hitbox.intersects(sunfish.hitbox) && manatee.isCrashing == false){
 			System.out.println("Crash");
 
@@ -123,7 +152,33 @@ public class BasicGameApp implements Runnable {
 			sunfish.dy = -sunfish.dy;
 
 			manatee.isCrashing = true;
+		}
 
+		//Collision for manatee and sunfish2
+		if(!manatee.hitbox.intersects(sunfish2.hitbox)){
+			manatee.isCrashing = false;
+		}
+		if(manatee.hitbox.intersects(sunfish2.hitbox) && manatee.isCrashing == false){
+			System.out.println("Crash");
+
+			manatee.dx = -manatee.dx;
+			manatee.dy = -manatee.dy;
+			sunfish.dx = -sunfish.dx;
+			sunfish.dy = -sunfish.dy;
+
+			manatee.isCrashing = true;
+		}
+
+		//Collision for manatee and kelp
+		if(manatee.hitbox.intersects(kelp.hitbox) && kelp.isAlive == true){
+			manatee.height = manatee.height +5;
+			manatee.width = manatee.width +10;
+			kelp.isAlive = false;
+		}
+
+		//Collision for manatee and bubble
+		if(manatee.hitbox.intersects(bubble.hitbox) || sunfish.hitbox.intersects(bubble.hitbox)){
+			bubble.isAlive = false;
 		}
 
 	}
@@ -183,13 +238,46 @@ public class BasicGameApp implements Runnable {
 		Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
 		g.clearRect(0, 0, WIDTH, HEIGHT);
 
-      //draw the image of the astronaut
+      //draw the image of the characters
+		//Draw background
 		g.drawImage(seaBackgroundPic, 0, 0, WIDTH, HEIGHT, null);
-		g.drawImage(manateePic, manatee.xpos, manatee.ypos, manatee.width, manatee.height, null);
-		g.drawImage(sunfishPic, sunfish.xpos, sunfish.ypos, sunfish.width, sunfish.height, null);
-		g.drawImage(bubblePic, bubble.xpos, bubble.ypos, bubble.width, bubble.height, null);
-		g.drawImage(kelpPic, kelp.xpos, kelp.ypos, kelp.width, kelp.height, null);
 
+		//Draw manatees
+		g.drawImage(manateePic, manatee.xpos, manatee.ypos, manatee.width, manatee.height, null);
+		g.drawImage(manateePic, manatee2.xpos, manatee2.ypos, manatee2.width, manatee2.height, null);
+
+		//Draw sunfish
+		g.drawImage(sunfishPic, sunfish.xpos, sunfish.ypos, sunfish.width, sunfish.height, null);
+		g.drawImage(sunfishPic, sunfish2.xpos, sunfish2.ypos, sunfish2.width, sunfish2.height, null);
+		g.drawImage(sunfishPic, sunfish3.xpos, sunfish3.ypos, sunfish3.width, sunfish3.height, null);
+
+		//Draw bubbles
+		if(bubble.isAlive == true){
+			g.drawImage(bubblePic, bubble.xpos, bubble.ypos, bubble.width, bubble.height, null);
+		}
+		if(bubble2.isAlive == true){
+			g.drawImage(bubblePic, bubble2.xpos, bubble2.ypos, bubble2.width, bubble2.height, null);
+		}
+		if(bubble3.isAlive == true){
+			g.drawImage(bubblePic, bubble3.xpos, bubble3.ypos, bubble3.width, bubble3.height, null);
+		}
+		if(bubble4.isAlive == true){
+			g.drawImage(bubblePic, bubble4.xpos, bubble4.ypos, bubble4.width, bubble4.height, null);
+		}
+		if(bubble5.isAlive == true){
+			g.drawImage(bubblePic, bubble5.xpos, bubble5.ypos, bubble5.width, bubble5.height, null);
+		}
+
+		//Draw kelp
+		if(kelp.isAlive == true){
+			g.drawImage(kelpPic, kelp.xpos, kelp.ypos, kelp.width, kelp.height, null);
+		}
+		if(kelp2.isAlive == true){
+			g.drawImage(kelpPic, kelp2.xpos, kelp2.ypos, kelp2.width, kelp2.height, null);
+		}
+		if(kelp3.isAlive == true){
+			g.drawImage(kelpPic, kelp3.xpos, kelp3.ypos, kelp3.width, kelp3.height, null);
+		}
 
 		g.dispose();
 
