@@ -96,21 +96,21 @@ public class BasicGameApp implements Runnable {
 		sunfishPic = Toolkit.getDefaultToolkit().getImage("bluegillSunfish.png");
 		sunfish = new Sunfish(10,100);
 		sunfish2 = new Sunfish(10,100);
-		sunfish3 = new Sunfish(10,100);
+		sunfish3 = new Sunfish(((int)Math.random()*1000+1),100);
 
 		//Bubbles
 		bubblePic = Toolkit.getDefaultToolkit().getImage("bubble.png");
 		bubble = new Bubble(10,700);
-		bubble2 = new Bubble(10,700);
-		bubble3 = new Bubble(10,700);
-		bubble4 = new Bubble(10,700);
-		bubble5 = new Bubble(10,700);
+		bubble2 = new Bubble(((int)Math.random()*1000+1),700);
+		bubble3 = new Bubble(((int)Math.random()*1000+1),700);
+		bubble4 = new Bubble(((int)Math.random()*1000+1),700);
+		bubble5 = new Bubble(((int)Math.random()*1000+1),700);
 
 		//Kelp
 		kelpPic = Toolkit.getDefaultToolkit().getImage("kelp.png");
-		kelp = new Kelp(500,700);
-		kelp2 = new Kelp(500,700);
-		kelp3 = new Kelp(500,700);
+		kelp = new Kelp(((int)Math.random()*1000+1),700);
+		kelp2 = new Kelp(((int)Math.random()*1000+1),700);
+		kelp3 = new Kelp(((int)Math.random()*1000+1),700);
 
 		seaBackgroundPic = Toolkit.getDefaultToolkit().getImage("seaBackground.png");
 
@@ -141,9 +141,9 @@ public class BasicGameApp implements Runnable {
 	private void crashing(){
 		//Collision for manatee and sunfish
 		if(!manatee.hitbox.intersects(sunfish.hitbox)){
-			manatee.isCrashing = false;
+			manatee.isCrashingSunfish = false;
 		}
-		if(manatee.hitbox.intersects(sunfish.hitbox) && manatee.isCrashing == false){
+		if(manatee.hitbox.intersects(sunfish.hitbox) && manatee.isCrashingSunfish == false){
 			System.out.println("Crash");
 
 			manatee.dx = -manatee.dx;
@@ -151,23 +151,23 @@ public class BasicGameApp implements Runnable {
 			sunfish.dx = -sunfish.dx;
 			sunfish.dy = -sunfish.dy;
 
-			manatee.isCrashing = true;
+			manatee.isCrashingSunfish = true;
 		}
 
 		//Collision for manatee and sunfish2
-		if(!manatee.hitbox.intersects(sunfish2.hitbox)){
-			manatee.isCrashing = false;
-		}
-		if(manatee.hitbox.intersects(sunfish2.hitbox) && manatee.isCrashing == false){
-			System.out.println("Crash");
+//		if(!manatee.hitbox.intersects(sunfish2.hitbox)){
+//			manatee.isCrashingSunfish2 = false;
+//		}
+//		if(manatee.hitbox.intersects(sunfish2.hitbox) && manatee.isCrashingSunfish2 == false){
+//			manatee.dx = -manatee.dx;
+//			manatee.dy = -manatee.dy;
+//			sunfish2.dx = -sunfish2.dx;
+//			sunfish2.dy = -sunfish2.dy;
+//
+//			manatee.isCrashingSunfish2 = true;
+//		}
 
-			manatee.dx = -manatee.dx;
-			manatee.dy = -manatee.dy;
-			sunfish.dx = -sunfish.dx;
-			sunfish.dy = -sunfish.dy;
-
-			manatee.isCrashing = true;
-		}
+		//Collision for manatee and sunfish3
 
 		//Collision for manatee and kelp
 		if(manatee.hitbox.intersects(kelp.hitbox) && kelp.isAlive == true){
@@ -176,10 +176,22 @@ public class BasicGameApp implements Runnable {
 			kelp.isAlive = false;
 		}
 
-		//Collision for manatee and bubble
-		if(manatee.hitbox.intersects(bubble.hitbox) || sunfish.hitbox.intersects(bubble.hitbox)){
-			bubble.isAlive = false;
-		}
+		//Collision for bubbles
+//		if(manatee.hitbox.intersects(bubble.hitbox) || manatee2.hitbox.intersects(bubble.hitbox) || sunfish.hitbox.intersects(bubble.hitbox) || sunfish2.hitbox.intersects(bubble.hitbox) || sunfish3.hitbox.intersects(bubble.hitbox)){
+//			bubble.isAlive = false;
+//		}
+//		if(manatee.hitbox.intersects(bubble2.hitbox) || manatee2.hitbox.intersects(bubble2.hitbox) || sunfish.hitbox.intersects(bubble2.hitbox) || sunfish2.hitbox.intersects(bubble2.hitbox) || sunfish3.hitbox.intersects(bubble2.hitbox)){
+//			bubble2.isAlive = false;
+//		}
+//		if(manatee.hitbox.intersects(bubble3.hitbox) || manatee2.hitbox.intersects(bubble3.hitbox) || sunfish.hitbox.intersects(bubble3.hitbox) || sunfish2.hitbox.intersects(bubble3.hitbox) || sunfish3.hitbox.intersects(bubble3.hitbox)){
+//			bubble3.isAlive = false;
+//		}
+//		if(manatee.hitbox.intersects(bubble4.hitbox) || manatee2.hitbox.intersects(bubble4.hitbox) || sunfish.hitbox.intersects(bubble4.hitbox) || sunfish2.hitbox.intersects(bubble4.hitbox) || sunfish3.hitbox.intersects(bubble4.hitbox)){
+//			bubble4.isAlive = false;
+//		}
+//		if(manatee.hitbox.intersects(bubble5.hitbox) || manatee2.hitbox.intersects(bubble5.hitbox) || sunfish.hitbox.intersects(bubble5.hitbox) || sunfish2.hitbox.intersects(bubble5.hitbox) || sunfish3.hitbox.intersects(bubble5.hitbox)){
+//			bubble5.isAlive = false;
+//		}
 
 	}
 
@@ -187,9 +199,18 @@ public class BasicGameApp implements Runnable {
 	{
       //calls the move( ) code in the objects
 		manatee.move(10,5);
+		manatee2.move(2,1);
 		sunfish.move(5,10);
+		sunfish2.move(2,4);
+		sunfish3.move(2,4);
 		bubble.move(1,-10);
+		bubble2.move(1,-10);
+		bubble3.move(1,-10);
+		bubble4.move(1,-10);
+		bubble5.move(1,-10);
 		kelp.move(2,-5);
+		kelp2.move(2,-5);
+		kelp3.move(2,-5);
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds

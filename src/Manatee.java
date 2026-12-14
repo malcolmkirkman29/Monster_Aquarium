@@ -39,7 +39,9 @@ public class Manatee {
         width = 176;
         height = 88;
         isAlive = true;
-        isCrashing = false;
+        isCrashingSunfish = false;
+        isCrashingSunfish2 = false;
+        isCrashingSunfish3 = false;
  
     } // constructor
 
