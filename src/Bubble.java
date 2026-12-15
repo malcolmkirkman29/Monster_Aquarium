@@ -14,6 +14,8 @@ public class Bubble {
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
 
+    public int respawnTimer;
+
 
     public Rectangle hitbox;
     // METHOD DEFINITION SECTION

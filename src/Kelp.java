@@ -13,6 +13,8 @@ public class Kelp {
     public int height;
     public boolean isAlive;            //a boolean to denote if the hero is alive or dead.
 
+    public int respawnTimer;
+
 
     public Rectangle hitbox;
     // METHOD DEFINITION SECTION
@@ -31,6 +33,7 @@ public class Kelp {
         width = 32;
         height = 32;
         isAlive = true;
+        respawnTimer = 100;
 
     } // constructor
 

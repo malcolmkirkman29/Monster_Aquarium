@@ -68,6 +68,9 @@ public class BasicGameApp implements Runnable {
 	public Kelp kelp2;
 	public Kelp kelp3;
 
+	public int randomX;
+	public int randomY;
+
 
    // Main method definition
    // This is the code that runs first and automatically
@@ -89,28 +92,77 @@ public class BasicGameApp implements Runnable {
       //create (construct) the objects needed for the game and load up 
 		//Manatee objects
 		manateePic = Toolkit.getDefaultToolkit().getImage("manatee.png"); //load the picture
-		manatee = new Manatee(10,100);
-		manatee2 = new Manatee(500,350);
+
+		manatee = new Manatee(0,0);
+		randomX = (int)(Math.random()*(1000-manatee.width))+1;
+		randomY = (int)(Math.random()*(700-manatee.height))+1;
+		manatee.xpos = randomX;
+		manatee.ypos = randomY;
+
+		manatee2 = new Manatee(0,0);
+		randomX = (int)(Math.random()*(1000-manatee2.width))+1;
+		randomY = (int)(Math.random()*(700-manatee2.height))+1;
+		manatee.xpos = randomX;
+		manatee.ypos = randomY;
 
 		//Sunfish
 		sunfishPic = Toolkit.getDefaultToolkit().getImage("bluegillSunfish.png");
-		sunfish = new Sunfish(10,100);
-		sunfish2 = new Sunfish(10,100);
-		sunfish3 = new Sunfish(((int)Math.random()*1000+1),100);
+
+		sunfish = new Sunfish(randomX,randomY);
+		randomX = (int)(Math.random()*(1000-sunfish.width))+1;
+		randomY = (int)(Math.random()*(700-sunfish.height))+1;
+		sunfish.xpos = randomX;
+		sunfish.ypos = randomY;
+
+		sunfish2 = new Sunfish(randomX,randomY);
+		randomX = (int)(Math.random()*(1000-sunfish2.width))+1;
+		randomY = (int)(Math.random()*(700-sunfish2.height))+1;
+		sunfish2.xpos = randomX;
+		sunfish2.ypos = randomY;
+
+		sunfish3 = new Sunfish(randomX,randomY);
+		randomX = (int)(Math.random()*(1000-sunfish3.width))+1;
+		randomY = (int)(Math.random()*(700-sunfish3.height))+1;
+		sunfish3.xpos = randomX;
+		sunfish3.ypos = randomY;
 
 		//Bubbles
 		bubblePic = Toolkit.getDefaultToolkit().getImage("bubble.png");
-		bubble = new Bubble(10,700);
-		bubble2 = new Bubble(((int)Math.random()*1000+1),700);
-		bubble3 = new Bubble(((int)Math.random()*1000+1),700);
-		bubble4 = new Bubble(((int)Math.random()*1000+1),700);
-		bubble5 = new Bubble(((int)Math.random()*1000+1),700);
+
+		bubble = new Bubble(0,700);
+		randomX = (int)(Math.random()*(1000-bubble.width))+1;
+		bubble.xpos = randomX;
+
+		bubble2 = new Bubble(0,700);
+		randomX = (int)(Math.random()*(1000-bubble2.width))+1;
+		bubble2.xpos = randomX;
+
+		bubble3 = new Bubble(0,700);
+		randomX = (int)(Math.random()*(1000-bubble3.width))+1;
+		bubble3.xpos = randomX;
+
+		bubble4 = new Bubble(0,700);
+		randomX = (int)(Math.random()*(1000-bubble4.width))+1;
+		bubble4.xpos = randomX;
+
+		bubble5 = new Bubble(0,700);
+		randomX = (int)(Math.random()*(1000-bubble5.width))+1;
+		bubble5.xpos = randomX;
 
 		//Kelp
 		kelpPic = Toolkit.getDefaultToolkit().getImage("kelp.png");
-		kelp = new Kelp(((int)Math.random()*1000+1),700);
-		kelp2 = new Kelp(((int)Math.random()*1000+1),700);
-		kelp3 = new Kelp(((int)Math.random()*1000+1),700);
+
+		kelp = new Kelp(0,700);
+		randomX = (int)(Math.random()*(1000-kelp.width))+1;
+		kelp.xpos = randomX;
+
+		kelp2 = new Kelp(0,700);
+		randomX = (int)(Math.random()*(1000-kelp2.width))+1;
+		kelp2.xpos = randomX;
+
+		kelp3 = new Kelp(0,700);
+		randomX = (int)(Math.random()*(1000-kelp3.width))+1;
+		kelp3.xpos = randomX;
 
 		seaBackgroundPic = Toolkit.getDefaultToolkit().getImage("seaBackground.png");
 
@@ -139,6 +191,19 @@ public class BasicGameApp implements Runnable {
 	}
 
 	private void crashing(){
+		//Collision for manatee and manatee2
+		if(!manatee.hitbox.intersects(manatee2.hitbox)){
+			manatee.isCrashingManatee2 = false;
+		}
+		if(manatee.hitbox.intersects(manatee2.hitbox) && manatee.isCrashingManatee2 == false){
+			manatee.dx = -manatee.dx;
+			manatee.dy = -manatee.dy;
+			manatee2.dx = -manatee2.dx;
+			manatee2.dy = -manatee2.dy;
+
+			manatee.isCrashingManatee2 = true;
+		}
+
 		//Collision for manatee and sunfish
 		if(!manatee.hitbox.intersects(sunfish.hitbox)){
 			manatee.isCrashingSunfish = false;
@@ -155,62 +220,192 @@ public class BasicGameApp implements Runnable {
 		}
 
 		//Collision for manatee and sunfish2
-//		if(!manatee.hitbox.intersects(sunfish2.hitbox)){
-//			manatee.isCrashingSunfish2 = false;
-//		}
-//		if(manatee.hitbox.intersects(sunfish2.hitbox) && manatee.isCrashingSunfish2 == false){
-//			manatee.dx = -manatee.dx;
-//			manatee.dy = -manatee.dy;
-//			sunfish2.dx = -sunfish2.dx;
-//			sunfish2.dy = -sunfish2.dy;
-//
-//			manatee.isCrashingSunfish2 = true;
-//		}
+		if(!manatee.hitbox.intersects(sunfish2.hitbox)){
+			manatee.isCrashingSunfish2 = false;
+		}
+		if(manatee.hitbox.intersects(sunfish2.hitbox) && manatee.isCrashingSunfish2 == false){
+			manatee.dx = -manatee.dx;
+			manatee.dy = -manatee.dy;
+			sunfish2.dx = -sunfish2.dx;
+			sunfish2.dy = -sunfish2.dy;
+
+			manatee.isCrashingSunfish2 = true;
+		}
 
 		//Collision for manatee and sunfish3
+		if(!manatee.hitbox.intersects(sunfish3.hitbox)){
+			manatee.isCrashingSunfish3 = false;
+		}
+		if(manatee.hitbox.intersects(sunfish3.hitbox) && manatee.isCrashingSunfish3 == false){
+			manatee.dx = -manatee.dx;
+			manatee.dy = -manatee.dy;
+			sunfish3.dx = -sunfish3.dx;
+			sunfish3.dy = -sunfish3.dy;
+
+			manatee.isCrashingSunfish3 = true;
+		}
+
+		//Collision for manatee2 and sunfish
+		if(!manatee2.hitbox.intersects(sunfish.hitbox)){
+			manatee2.isCrashingSunfish = false;
+		}
+		if(manatee2.hitbox.intersects(sunfish.hitbox) && manatee2.isCrashingSunfish == false){
+			System.out.println("Crash");
+
+			manatee2.dx = -manatee2.dx;
+			manatee2.dy = -manatee2.dy;
+			sunfish.dx = -sunfish.dx;
+			sunfish.dy = -sunfish.dy;
+
+			manatee2.isCrashingSunfish = true;
+		}
+
+		//Collision for manatee and sunfish2
+		if(!manatee2.hitbox.intersects(sunfish2.hitbox)){
+			manatee2.isCrashingSunfish2 = false;
+		}
+		if(manatee2.hitbox.intersects(sunfish2.hitbox) && manatee2.isCrashingSunfish2 == false){
+			manatee2.dx = -manatee2.dx;
+			manatee2.dy = -manatee2.dy;
+			sunfish2.dx = -sunfish2.dx;
+			sunfish2.dy = -sunfish2.dy;
+
+			manatee2.isCrashingSunfish2 = true;
+		}
+
+		//Collision for manatee and sunfish3
+		if(!manatee2.hitbox.intersects(sunfish3.hitbox)){
+			manatee2.isCrashingSunfish3 = false;
+		}
+		if(manatee2.hitbox.intersects(sunfish3.hitbox) && manatee2.isCrashingSunfish3 == false){
+			manatee2.dx = -manatee2.dx;
+			manatee2.dy = -manatee2.dy;
+			sunfish3.dx = -sunfish3.dx;
+			sunfish3.dy = -sunfish3.dy;
+
+			manatee2.isCrashingSunfish3 = true;
+		}
 
 		//Collision for manatee and kelp
-		if(manatee.hitbox.intersects(kelp.hitbox) && kelp.isAlive == true){
+		if(manatee.hitbox.intersects(kelp.hitbox) && kelp.isAlive == true && manatee.width < 352){
 			manatee.height = manatee.height +5;
 			manatee.width = manatee.width +10;
 			kelp.isAlive = false;
+			kelp.respawnTimer = 500;
+		}
+
+		//Collision for manatee and kelp2
+		if(manatee.hitbox.intersects(kelp2.hitbox) && kelp2.isAlive == true && manatee.width < 352){
+			manatee.height = manatee.height +5;
+			manatee.width = manatee.width +10;
+			kelp2.isAlive = false;
+			kelp2.respawnTimer = 500;
+
+		}
+
+		//Collision for manatee and kelp3
+		if(manatee.hitbox.intersects(kelp3.hitbox) && kelp3.isAlive == true && manatee.width < 352){
+			manatee.height = manatee.height +5;
+			manatee.width = manatee.width +10;
+			kelp3.isAlive = false;
+			kelp3.respawnTimer = 500;
+		}
+
+		//Collision for manatee2 and kelp
+		if(manatee2.hitbox.intersects(kelp.hitbox) && kelp.isAlive == true && manatee2.width < 352){
+			manatee2.height = manatee2.height +5;
+			manatee2.width = manatee2.width +10;
+			kelp.isAlive = false;
+			kelp.respawnTimer = 500;
+		}
+
+		//Collision for manatee2 and kelp2
+		if(manatee2.hitbox.intersects(kelp2.hitbox) && kelp2.isAlive == true && manatee2.width < 352){
+			manatee2.height = manatee2.height +5;
+			manatee2.width = manatee2.width +10;
+			kelp2.isAlive = false;
+			kelp2.respawnTimer = 100;
+		}
+
+		//Collision for manatee2 and kelp3
+		if(manatee2.hitbox.intersects(kelp3.hitbox) && kelp3.isAlive == true && manatee2.width < 352){
+			manatee2.height = manatee2.height +5;
+			manatee2.width = manatee2.width +10;
+			kelp3.isAlive = false;
+			kelp3.respawnTimer = 500;
 		}
 
 		//Collision for bubbles
-//		if(manatee.hitbox.intersects(bubble.hitbox) || manatee2.hitbox.intersects(bubble.hitbox) || sunfish.hitbox.intersects(bubble.hitbox) || sunfish2.hitbox.intersects(bubble.hitbox) || sunfish3.hitbox.intersects(bubble.hitbox)){
-//			bubble.isAlive = false;
-//		}
-//		if(manatee.hitbox.intersects(bubble2.hitbox) || manatee2.hitbox.intersects(bubble2.hitbox) || sunfish.hitbox.intersects(bubble2.hitbox) || sunfish2.hitbox.intersects(bubble2.hitbox) || sunfish3.hitbox.intersects(bubble2.hitbox)){
-//			bubble2.isAlive = false;
-//		}
-//		if(manatee.hitbox.intersects(bubble3.hitbox) || manatee2.hitbox.intersects(bubble3.hitbox) || sunfish.hitbox.intersects(bubble3.hitbox) || sunfish2.hitbox.intersects(bubble3.hitbox) || sunfish3.hitbox.intersects(bubble3.hitbox)){
-//			bubble3.isAlive = false;
-//		}
-//		if(manatee.hitbox.intersects(bubble4.hitbox) || manatee2.hitbox.intersects(bubble4.hitbox) || sunfish.hitbox.intersects(bubble4.hitbox) || sunfish2.hitbox.intersects(bubble4.hitbox) || sunfish3.hitbox.intersects(bubble4.hitbox)){
-//			bubble4.isAlive = false;
-//		}
-//		if(manatee.hitbox.intersects(bubble5.hitbox) || manatee2.hitbox.intersects(bubble5.hitbox) || sunfish.hitbox.intersects(bubble5.hitbox) || sunfish2.hitbox.intersects(bubble5.hitbox) || sunfish3.hitbox.intersects(bubble5.hitbox)){
-//			bubble5.isAlive = false;
-//		}
+		if(manatee.hitbox.intersects(bubble.hitbox) || manatee2.hitbox.intersects(bubble.hitbox) || sunfish.hitbox.intersects(bubble.hitbox) || sunfish2.hitbox.intersects(bubble.hitbox) || sunfish3.hitbox.intersects(bubble.hitbox)){
+			bubble.isAlive = false;
+		}
+		if(manatee.hitbox.intersects(bubble2.hitbox) || manatee2.hitbox.intersects(bubble2.hitbox) || sunfish.hitbox.intersects(bubble2.hitbox) || sunfish2.hitbox.intersects(bubble2.hitbox) || sunfish3.hitbox.intersects(bubble2.hitbox)){
+			bubble2.isAlive = false;
+		}
+		if(manatee.hitbox.intersects(bubble3.hitbox) || manatee2.hitbox.intersects(bubble3.hitbox) || sunfish.hitbox.intersects(bubble3.hitbox) || sunfish2.hitbox.intersects(bubble3.hitbox) || sunfish3.hitbox.intersects(bubble3.hitbox)){
+			bubble3.isAlive = false;
+		}
+		if(manatee.hitbox.intersects(bubble4.hitbox) || manatee2.hitbox.intersects(bubble4.hitbox) || sunfish.hitbox.intersects(bubble4.hitbox) || sunfish2.hitbox.intersects(bubble4.hitbox) || sunfish3.hitbox.intersects(bubble4.hitbox)){
+			bubble4.isAlive = false;
+		}
+		if(manatee.hitbox.intersects(bubble5.hitbox) || manatee2.hitbox.intersects(bubble5.hitbox) || sunfish.hitbox.intersects(bubble5.hitbox) || sunfish2.hitbox.intersects(bubble5.hitbox) || sunfish3.hitbox.intersects(bubble5.hitbox)){
+			bubble5.isAlive = false;
+		}
 
 	}
 
 	public void moveThings()
 	{
       //calls the move( ) code in the objects
-		manatee.move(10,5);
-		manatee2.move(2,1);
-		sunfish.move(5,10);
+		manatee.move(3,2);
+		manatee2.move(3,2);
+
+		sunfish.move(2,4);
 		sunfish2.move(2,4);
 		sunfish3.move(2,4);
+
 		bubble.move(1,-10);
 		bubble2.move(1,-10);
 		bubble3.move(1,-10);
 		bubble4.move(1,-10);
 		bubble5.move(1,-10);
+
 		kelp.move(2,-5);
 		kelp2.move(2,-5);
 		kelp3.move(2,-5);
+	}
+
+	public void timeBasedActions(){
+		if(kelp.isAlive == false){
+			kelp.respawnTimer--;
+		}
+		if(kelp.respawnTimer < 1){
+			kelp.isAlive = true;
+		}
+
+		if(kelp2.isAlive == false){
+			kelp2.respawnTimer--;
+		}
+		if(kelp2.respawnTimer < 1){
+			kelp2.isAlive = true;
+		}
+
+		if(kelp3.isAlive == false){
+			kelp3.respawnTimer--;
+		}
+		if(kelp3.respawnTimer < 1){
+			kelp3.isAlive = true;
+		}
+
+		if(manatee.width >351){
+			manatee.wait = 1000;
+		}
+		if(manatee.wait < 0){
+			manatee.wait--;
+		}
+		if(manatee.wait < 1 && manatee.width<176){
+			manatee.width--;
+		}
 	}
 	
    //Pauses or sleeps the computer for the amount specified in milliseconds

@@ -19,8 +19,11 @@ public class Manatee {
     public boolean isCrashingSunfish;
     public boolean isCrashingSunfish2;
     public boolean isCrashingSunfish3;
+    public boolean isCrashingManatee2;
 
     public Rectangle hitbox;
+
+    public int wait;
 
 
     // METHOD DEFINITION SECTION
@@ -42,6 +45,8 @@ public class Manatee {
         isCrashingSunfish = false;
         isCrashingSunfish2 = false;
         isCrashingSunfish3 = false;
+
+        wait = 1000;
  
     } // constructor
 
