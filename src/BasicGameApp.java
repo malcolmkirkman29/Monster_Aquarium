@@ -187,6 +187,7 @@ public class BasicGameApp implements Runnable {
          	render();  // paint the graphics
          	pause(20); // sleep for 10 ms
 			crashing();
+			timeBasedActions();
 		}
 	}
 
@@ -291,7 +292,7 @@ public class BasicGameApp implements Runnable {
 			manatee.height = manatee.height +5;
 			manatee.width = manatee.width +10;
 			kelp.isAlive = false;
-			kelp.respawnTimer = 500;
+			kelp.respawnTimer = 50;
 		}
 
 		//Collision for manatee and kelp2
@@ -299,7 +300,7 @@ public class BasicGameApp implements Runnable {
 			manatee.height = manatee.height +5;
 			manatee.width = manatee.width +10;
 			kelp2.isAlive = false;
-			kelp2.respawnTimer = 500;
+			kelp2.respawnTimer = 50;
 
 		}
 
@@ -308,31 +309,31 @@ public class BasicGameApp implements Runnable {
 			manatee.height = manatee.height +5;
 			manatee.width = manatee.width +10;
 			kelp3.isAlive = false;
-			kelp3.respawnTimer = 500;
+			kelp3.respawnTimer = 50;
 		}
 
 		//Collision for manatee2 and kelp
 		if(manatee2.hitbox.intersects(kelp.hitbox) && kelp.isAlive == true && manatee2.width < 352){
-			manatee2.height = manatee2.height +5;
-			manatee2.width = manatee2.width +10;
+			manatee2.height = manatee2.height +10;
+			manatee2.width = manatee2.width +20;
 			kelp.isAlive = false;
-			kelp.respawnTimer = 500;
+			kelp.respawnTimer = 50;
 		}
 
 		//Collision for manatee2 and kelp2
 		if(manatee2.hitbox.intersects(kelp2.hitbox) && kelp2.isAlive == true && manatee2.width < 352){
-			manatee2.height = manatee2.height +5;
-			manatee2.width = manatee2.width +10;
+			manatee2.height = manatee2.height +10;
+			manatee2.width = manatee2.width +20;
 			kelp2.isAlive = false;
-			kelp2.respawnTimer = 100;
+			kelp2.respawnTimer = 50;
 		}
 
 		//Collision for manatee2 and kelp3
 		if(manatee2.hitbox.intersects(kelp3.hitbox) && kelp3.isAlive == true && manatee2.width < 352){
-			manatee2.height = manatee2.height +5;
-			manatee2.width = manatee2.width +10;
+			manatee2.height = manatee2.height +10;
+			manatee2.width = manatee2.width +20;
 			kelp3.isAlive = false;
-			kelp3.respawnTimer = 500;
+			kelp3.respawnTimer = 50;
 		}
 
 		//Collision for bubbles
@@ -379,32 +380,44 @@ public class BasicGameApp implements Runnable {
 		if(kelp.isAlive == false){
 			kelp.respawnTimer--;
 		}
-		if(kelp.respawnTimer < 1){
+		if(kelp.respawnTimer == 0){
 			kelp.isAlive = true;
 		}
 
 		if(kelp2.isAlive == false){
 			kelp2.respawnTimer--;
 		}
-		if(kelp2.respawnTimer < 1){
+		if(kelp2.respawnTimer == 0){
 			kelp2.isAlive = true;
 		}
 
 		if(kelp3.isAlive == false){
 			kelp3.respawnTimer--;
 		}
-		if(kelp3.respawnTimer < 1){
+		if(kelp3.respawnTimer == 0){
 			kelp3.isAlive = true;
 		}
 
-		if(manatee.width >351){
-			manatee.wait = 1000;
+		if(manatee.width > 351){
+			manatee.wait = 500;
 		}
-		if(manatee.wait < 0){
+		if(manatee.wait > 0){
 			manatee.wait--;
 		}
-		if(manatee.wait < 1 && manatee.width<176){
-			manatee.width--;
+		if(manatee.wait < 1 && manatee.width > 176){
+			manatee.width = manatee.width - 2;
+			manatee.height--;
+		}
+
+		if(manatee2.width > 351){
+			manatee2.wait = 500;
+		}
+		if(manatee2.wait > 0){
+			manatee2.wait--;
+		}
+		if(manatee2.wait < 1 && manatee2.width > 176){
+			manatee2.width = manatee2.width - 2;
+			manatee2.height--;
 		}
 	}
 	
